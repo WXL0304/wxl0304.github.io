@@ -1,0 +1,22 @@
+/* Copied from WXL0304/ai-skills-hub, dashboard/assets/tokens.css, without the code font. */
+@font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  color-scheme: light;
+  /* Brand colours */
+  --ink: #0D1726; --deep: #173D38; --accent: #368F76; --on-ink: #A9B7C9; --beige: #F5F2EB;
+  /* Steps derived from them */
+  --ink-2: #1B2A3E; --ink-line: #2A3B50; --ink-control: #6B7F97; --on-deep: #C9DAD5; --accent-bright: #5FC2A4;
+  /* Roles */
+  --bg: var(--beige); --surface: #fff; --hover: #EAF1ED; --text: var(--ink); --muted: #4A5A6E; --line: #D6D1C4; --control: #7C8796;
+  --link: #226B57; --deep-text: var(--deep); --focus: var(--accent);
+  --font-head: "Space Grotesk", Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: Inter, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-code: Consolas, "Microsoft YaHei", monospace;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 6rem;
+  --r1: 8px; --r2: 10px; --r3: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { color-scheme: dark; --bg: #0A111C; --surface: #142235; --hover: #1B2D44; --text: #E8EDF3; --muted: #A9B7C9; --line: #2A3B50; --control: #6B7F97; --link: #5FC2A4; --deep-text: #A5DCCB; --focus: #5FC2A4; }
+}
+:root[data-theme=dark] { color-scheme: dark; --bg: #0A111C; --surface: #142235; --hover: #1B2D44; --text: #E8EDF3; --muted: #A9B7C9; --line: #2A3B50; --control: #6B7F97; --link: #5FC2A4; --deep-text: #A5DCCB; --focus: #5FC2A4; }

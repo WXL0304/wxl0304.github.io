@@ -10,6 +10,7 @@ from html import escape as e
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SITE = "https://wxl0304.github.io"
 LABELS = {
     "en": dict(skip="Skip to content", about="About", focus="Focus areas", projects="Featured projects", hub="AI Skills Hub", research="Research and insights",
                experience="Professional experience", certifications="Certifications", contact="Contact", other="中文", code="Code", demo="Demo", case="Case study", result="Tested"),
@@ -20,12 +21,13 @@ LABELS = {
 
 def page(c, lang, version):
     t, up = LABELS[lang], "" if lang == "en" else "../"
+    here = SITE + ("/" if lang == "en" else "/zh/")
     v = lambda o: e(o[lang])
     a = lambda url, text: f'<a href="{e(url)}">{e(text)}</a>'
     sections = [("about", t["about"], "".join(f"<p>{v(p)}</p>" for p in c["about"])),
                 ("focus", t["focus"], '<ul class="focus">' + "".join(f"<li><h3>{v(f['name'])}</h3><p>{v(f['text'])}</p></li>" for f in c["focus"]) + "</ul>"),
                 ("projects", t["projects"], '<div class="projects">' + "".join(
-                    f'<article><img src="{up}assets/{p["cover"]}?v={version}" alt="" width="1200" height="400"><div><h3>{v(p["name"])}</h3><p>{v(p["text"])}</p>'
+                    f'<article><img src="{up}assets/media/{p["cover"]}?v={version}" alt="{v(p["alt"])}" width="1200" height="750" loading="lazy"><div><h3>{v(p["name"])}</h3><p>{v(p["text"])}</p>'
                     f'<p class="result"><strong>{t["result"]}:</strong> {v(p["result"])}</p>'
                     f'<p class="links">{" ".join(a(p[k], t[k]) for k in ("demo", "code", "case") if p.get(k))}</p></div></article>' for p in c["projects"]) + "</div>"),
                 ("hub", t["hub"], f"<p>{v(c['hub']['text'])}</p><p>{a(c['hub']['url'], c['hub']['link'][lang])}</p>"),
@@ -44,20 +46,36 @@ def page(c, lang, version):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{v(c['title'])}</title>
 <meta name="description" content="{v(c['tagline'])}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="en" href="https://wxl0304.github.io/">
 <link rel="alternate" hreflang="zh" href="https://wxl0304.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://wxl0304.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Isaac AI Lab">
+<meta property="og:title" content="{v(c['title'])}">
+<meta property="og:description" content="{v(c['tagline'])}">
+<meta property="og:url" content="{here}">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image:alt" content="Isaac AI Lab. Turning Ideas Into Intelligent Systems.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/icon.svg?v={version}" type="image/svg+xml">
+<link rel="preload" href="{up}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}assets/tokens.css?v={version}">
 <link rel="stylesheet" href="{up}assets/site.css?v={version}">
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
-<header><div class="wrap"><a class="brand" href="#top">Isaac Wang</a><nav>{nav}</nav><a class="lang" href="{'zh/' if lang == 'en' else '../'}" hreflang="{'zh' if lang == 'en' else 'en'}">{t['other']}</a></div></header>
-<main id="main" class="wrap">
-<section id="top" class="hero"><h1>{v(c['headline'])}</h1><p>{v(c['tagline'])}</p></section>
+<header><div class="wrap"><a class="brand" href="#top"><img src="{up}assets/icon.svg?v={version}" alt="" width="28" height="28">Isaac AI Lab</a><nav>{nav}</nav><a class="lang" href="{'zh/' if lang == 'en' else '../'}" hreflang="{'zh' if lang == 'en' else 'en'}">{t['other']}</a></div></header>
+<main id="main">
+<section id="top" class="hero"><div class="wrap"><h1 lang="en">{v(c['headline'])}</h1><p>{v(c['tagline'])}</p><p class="actions"><a class="button" href="#projects">{t['projects']}</a><a class="button ghost" href="{e(c['hub']['url'])}">{t['hub']}</a></p></div></section>
+<div class="wrap">
 {body}
+</div>
 </main>
-<footer class="wrap"><p>{v(c['footer'])}</p></footer>
+<footer><div class="wrap"><p>{v(c['footer'])}</p></div></footer>
 </body>
 </html>
 """
@@ -65,7 +83,7 @@ def page(c, lang, version):
 
 def main():
     c = json.loads((HERE / "content.json").read_text(encoding="utf-8"))
-    version = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((HERE / "assets").iterdir()))).hexdigest()[:8]
+    version = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(f for f in (HERE / "assets").rglob("*") if f.is_file()))).hexdigest()[:8]
     for lang, path in (("en", HERE / "index.html"), ("zh", HERE / "zh" / "index.html")):
         html = page(c, lang, version)
         if "--check" in sys.argv:
