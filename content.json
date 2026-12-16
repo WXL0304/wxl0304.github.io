@@ -1,0 +1,41 @@
+{
+  "title": { "en": "Isaac Wang - AI systems for real-world business", "zh": "Isaac Wang - 面向真实业务的 AI 系统" },
+  "headline": { "en": "Building AI systems for real-world business", "zh": "为真实业务搭建 AI 系统" },
+  "tagline": { "en": "I turn recurring work in publishing, meetings, video and research into AI workflows, then test what they can and cannot do.", "zh": "我把出版、会议、视频和研究中的重复工作变成 AI 工作流，并测试它们能做什么、不能做什么。" },
+  "about": [
+    { "en": "I build AI workflows with Claude and Python. Most of them run on a local computer, so private material stays there.", "zh": "我用 Claude 和 Python 搭建 AI 工作流，大多在本地电脑上运行，私密资料不必离开电脑。" },
+    { "en": "Every project here states what was tested, what failed and what has not been measured yet.", "zh": "这里的每个项目都会写明测试了什么、哪里没有通过，以及哪些还没有测量。" }
+  ],
+  "focus": [
+    { "name": { "en": "AI automation and agentic workflows", "zh": "AI 自动化与智能体工作流" }, "text": { "en": "Scripts, models and human approval combined in one process.", "zh": "把脚本、模型和人工审批整合到同一流程。" } },
+    { "name": { "en": "Project and product management", "zh": "项目与产品管理" }, "text": { "en": "Risk registers, action tracking and clear acceptance checks.", "zh": "风险登记、行动项跟踪和明确的验收检查。" } },
+    { "name": { "en": "Business and data analytics", "zh": "商业与数据分析" }, "text": { "en": "Small test sets that show whether a tool is good enough to use.", "zh": "用小型测试集判断一个工具是否值得使用。" } },
+    { "name": { "en": "Sustainability and carbon markets", "zh": "可持续发展与碳市场" }, "text": { "en": "Market notes built from primary sources, with every figure checked.", "zh": "依据一手来源撰写市场笔记，逐一核对数字。" } }
+  ],
+  "projects": [
+    { "cover": "cover-meeting.svg", "name": { "en": "Local meeting copilot", "zh": "本地会议助手" },
+      "text": { "en": "Suggests approved answers during a live meeting and stays quiet when it has no support for one.", "zh": "在会议中给出已批准的回答建议；没有依据时保持安静。" },
+      "result": { "en": "the right answer ranked first for 39 of 45 synthetic questions in the public demo.", "zh": "公开演示的 45 道虚构问题中，39 道首选正确。" },
+      "code": "https://github.com/WXL0304/local-meeting-copilot", "case": "https://wxl0304.github.io/ai-skills-hub/#wf-local-meeting-copilot" },
+    { "cover": "cover-publishing.svg", "name": { "en": "AI publishing pipeline", "zh": "AI 图书出版流水线" },
+      "text": { "en": "Builds puzzle books from one data file, so pictures, checklists and answers always agree.", "zh": "用一份数据生成谜题书，保证插图、清单和答案始终一致。" },
+      "result": { "en": "three 64-page books produced in the private version, and all three interiors passed the print-rule checks.", "zh": "私有版本已制作三本 64 页图书，内页均通过印刷规则检查。" },
+      "code": "https://github.com/WXL0304/ai-publishing-pipeline", "case": "https://wxl0304.github.io/ai-skills-hub/#wf-activity-book-production" },
+    { "cover": "cover-explainer.svg", "name": { "en": "AI explainer studio", "zh": "AI 动画讲解工作室" },
+      "text": { "en": "Turns one storyboard into animated explainers in two languages and two screen shapes.", "zh": "用一份分镜生成两种语言、两种画幅的动画讲解。" },
+      "result": { "en": "the private version rendered the same 3-shot video in English and Chinese with no layout warnings.", "zh": "私有版本用中英文各渲染一段 3 镜头视频，均无排版警告。" },
+      "demo": "https://wxl0304.github.io/demos/explainer.html", "code": "https://github.com/WXL0304/ai-explainer-studio", "case": "https://wxl0304.github.io/ai-skills-hub/#wf-animated-explainer-video" }
+  ],
+  "hub": { "url": "https://wxl0304.github.io/ai-skills-hub/", "link": { "en": "Open the AI Skills Hub", "zh": "打开 AI Skills Hub" },
+    "text": { "en": "A searchable record of the AI skills I build and the official ones I use, with test results, scores and a roadmap.", "zh": "一份可搜索的记录，包含我开发的 AI 技能和使用的官方技能，附测试结果、评分和路线图。" } },
+  "research": [
+    { "url": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply", "name": { "en": "CORSIA: eligible units are far fewer than airlines will need", "zh": "CORSIA：合格碳单位远少于航空公司所需" },
+      "text": { "en": "A sourced note on why approved programmes do not mean enough usable units. December 2026.", "zh": "为什么项目获批不等于可用单位充足，附来源。2026 年 12 月，英文。" } },
+    { "url": "https://github.com/WXL0304/applied-ai-research/tree/main/experiments/minutes-checker", "name": { "en": "Can a simple script catch errors in AI meeting minutes?", "zh": "简单脚本能发现 AI 会议纪要中的错误吗？" },
+      "text": { "en": "A planted-error test. It found 5 of 7 kinds of error and missed reversed decisions.", "zh": "植入错误测试：识别出 7 类中的 5 类，未能发现被颠倒的决定。英文。" } }
+  ],
+  "experience": [],
+  "certifications": [],
+  "contact": [ { "name": "GitHub", "url": "https://github.com/WXL0304" } ],
+  "footer": { "en": "Built as plain HTML. No tracking and no cookies.", "zh": "纯 HTML 网站，不跟踪访客，不使用 Cookie。" }
+}

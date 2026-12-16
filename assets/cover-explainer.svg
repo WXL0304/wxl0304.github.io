@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="AI explainer studio">
+<rect width="1200" height="400" fill="#17467f"/>
+<g fill="none" stroke="#8dbdf5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="360" y="80" width="330" height="190" rx="14"/><rect x="730" y="80" width="130" height="230" rx="14"/><g stroke="#fff"><path d="M500 140v70l60-35zM775 170v50l42-25z"/></g><path d="M360 310h330"/><path stroke="#fff" d="M360 310h120"/><circle cx="480" cy="310" r="9" fill="#fff" stroke="none"/></g>
+</svg>
