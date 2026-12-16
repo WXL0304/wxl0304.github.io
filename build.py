@@ -13,9 +13,11 @@ HERE = Path(__file__).resolve().parent
 SITE = "https://wxl0304.github.io"
 LABELS = {
     "en": dict(skip="Skip to content", about="About", focus="Focus areas", projects="Featured projects", hub="AI Skills Hub", research="Research and insights",
-               experience="Professional experience", certifications="Certifications", contact="Contact", other="中文", code="Code", demo="Demo", case="Case study", result="Tested"),
+               experience="Professional experience", education="Education", certifications="Certifications", contact="Contact", other="中文", code="Code", demo="Demo", case="Case study", result="Tested",
+               nav=dict(projects="Projects", research="Research", experience="Experience", certifications="Certificates")),
     "zh": dict(skip="跳到正文", about="关于我", focus="专注方向", projects="精选项目", hub="AI Skills Hub", research="研究与洞察",
-               experience="工作经历", certifications="证书", contact="联系方式", other="English", code="代码", demo="演示", case="案例", result="测试结果"),
+               experience="工作经历", education="学历", certifications="证书", contact="联系方式", other="English", code="代码", demo="演示", case="案例", result="测试结果",
+               nav=dict(projects="项目", research="研究", experience="经历")),
 }
 
 
@@ -32,12 +34,12 @@ def page(c, lang, version):
                     f'<p class="links">{" ".join(a(p[k], t[k]) for k in ("demo", "code", "case") if p.get(k))}</p></div></article>' for p in c["projects"]) + "</div>"),
                 ("hub", t["hub"], f"<p>{v(c['hub']['text'])}</p><p>{a(c['hub']['url'], c['hub']['link'][lang])}</p>"),
                 ("research", t["research"], '<ul class="list">' + "".join(f"<li><h3>{a(r['url'], r['name'][lang])}</h3><p>{v(r['text'])}</p></li>" for r in c["research"]) + "</ul>")]
-    # These two appear only when the owner has confirmed entries in content.json.
-    for key in ("experience", "certifications"):
+    # These appear only when the owner has confirmed entries in content.json.
+    for key in ("experience", "education", "certifications"):
         if c[key]:
             sections.append((key, t[key], '<ul class="list">' + "".join(f"<li><h3>{v(x['name'])}</h3><p>{v(x['text'])}</p></li>" for x in c[key]) + "</ul>"))
-    sections.append(("contact", t["contact"], "<p>" + " ".join(a(x["url"], x["name"]) for x in c["contact"]) + "</p>"))
-    nav = "".join(f'<a href="#{i}">{e(name)}</a>' for i, name, _ in sections if i != "focus")
+    sections.append(("contact", t["contact"], "<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in c["contact"]) + "</p>"))
+    nav = "".join(f'<a href="#{i}">{e(t["nav"].get(i, name))}</a>' for i, name, _ in sections if i != "focus")
     body = "".join(f'<section id="{i}"><h2>{e(name)}</h2>{html}</section>' for i, name, html in sections)
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'zh-CN'}">

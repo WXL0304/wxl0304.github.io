@@ -34,8 +34,21 @@
     { "url": "https://github.com/WXL0304/applied-ai-research/tree/main/experiments/minutes-checker", "name": { "en": "Can a simple script catch errors in AI meeting minutes?", "zh": "简单脚本能发现 AI 会议纪要中的错误吗？" },
       "text": { "en": "A planted-error test. It found 5 of 7 kinds of error and missed reversed decisions.", "zh": "植入错误测试：识别出 7 类中的 5 类，未能发现被颠倒的决定。英文。" } }
   ],
-  "experience": [],
-  "certifications": [],
-  "contact": [ { "name": "GitHub", "url": "https://github.com/WXL0304" } ],
+  "experience": [
+    { "name": { "en": "Assistant to the Chair, Treasure Carbon Group", "zh": "Treasure Carbon Group，董事长助理" }, "text": { "en": "October 2026 to present", "zh": "2026 年 10 月至今" } },
+    { "name": { "en": "Financial Data Analyst (internship), SOLAI Limited", "zh": "SOLAI Limited，金融数据分析师（实习）" }, "text": { "en": "June 2025 to November 2026", "zh": "2025 年 6 月至 2026 年 11 月" } },
+    { "name": { "en": "Real Estate Analyst, Pondmoon Capital", "zh": "Pondmoon Capital，房地产分析师" }, "text": { "en": "May 2023 to July 2023", "zh": "2023 年 5 月至 7 月" } }
+  ],
+  "education": [
+    { "name": { "en": "University of California, Berkeley", "zh": "加州大学伯克利分校" }, "text": { "en": "Bachelor's degree, Economics. September 2022 to July 2024", "zh": "经济学学士，2022 年 9 月至 2024 年 7 月" } }
+  ],
+  "certifications": [
+    { "name": { "en": "Certified Scrum Product Owner (CSPO)", "zh": "Certified Scrum Product Owner (CSPO)" }, "text": { "en": "Scrum Alliance, November 2026", "zh": "Scrum Alliance，2026 年 11 月" } },
+    { "name": { "en": "Sustainable Finance for Climate and Energy", "zh": "Sustainable Finance for Climate and Energy" }, "text": { "en": "UNDP, October 2026", "zh": "UNDP，2026 年 10 月" } },
+    { "name": { "en": "IFRS S1 Sustainability Disclosure Standards", "zh": "IFRS S1 Sustainability Disclosure Standards" }, "text": { "en": "IFRS Foundation, October 2026", "zh": "IFRS Foundation，2026 年 10 月" } },
+    { "name": { "en": "Designing MRV Systems", "zh": "Designing MRV Systems" }, "text": { "en": "World Bank Group, October 2026", "zh": "World Bank Group，2026 年 10 月" } },
+    { "name": { "en": "Net Zero", "zh": "Net Zero" }, "text": { "en": "UNU-EHS, October 2026", "zh": "UNU-EHS，2026 年 10 月" } }
+  ],
+  "contact": [ { "name": "GitHub", "url": "https://github.com/WXL0304" }, { "name": "LinkedIn", "url": "https://www.linkedin.com/in/xuanliangwang/" } ],
   "footer": { "en": "Built as plain HTML. No tracking and no cookies.", "zh": "纯 HTML 网站，不跟踪访客，不使用 Cookie。" }
 }
