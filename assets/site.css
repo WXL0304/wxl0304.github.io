@@ -17,6 +17,7 @@ header a:hover { color: #fff; text-decoration: underline; }
 h1, h2, h3 { font-family: var(--font-head); font-weight: 600; text-wrap: balance; }
 .hero { background: var(--ink); color: #fff; padding: clamp(3rem, 8vw, 6rem) 0; }
 h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 1.25rem; max-width: 12em; }
+.hero .who { font: 600 1.15rem var(--font-head); color: var(--accent-bright); margin-bottom: .9rem; }
 .hero p { font-size: 1.15rem; color: var(--on-ink); margin: 0; max-width: 40rem; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.25rem; border-radius: var(--r1); font-size: 1rem; font-weight: 600; text-decoration: none; background: var(--beige); color: var(--ink); border: 1px solid var(--beige); }

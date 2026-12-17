@@ -1,54 +1,344 @@
 {
-  "title": { "en": "Isaac Wang | Isaac AI Lab", "zh": "Isaac Wang | Isaac AI Lab 中文" },
-  "headline": { "en": "Turning Ideas Into Intelligent Systems.", "zh": "Turning Ideas Into Intelligent Systems." },
-  "tagline": { "en": "I turn recurring work in publishing, meetings, video and research into AI workflows, then test what they can and cannot do.", "zh": "我把出版、会议、视频和研究中的重复工作变成 AI 工作流，并测试它们能做什么、不能做什么。" },
-  "about": [
-    { "en": "I build AI workflows with Claude and Python. Most of them run on a local computer, so private material stays there.", "zh": "我用 Claude 和 Python 搭建 AI 工作流，大多在本地电脑上运行，私密资料不必离开电脑。" },
-    { "en": "Every project here states what was tested, what failed and what has not been measured yet.", "zh": "这里的每个项目都会写明测试了什么、哪里没有通过，以及哪些还没有测量。" }
-  ],
-  "focus": [
-    { "name": { "en": "AI automation and agentic workflows", "zh": "AI 自动化与智能体工作流" }, "text": { "en": "Scripts, models and human approval combined in one process.", "zh": "把脚本、模型和人工审批整合到同一流程。" } },
-    { "name": { "en": "Project and product management", "zh": "项目与产品管理" }, "text": { "en": "Risk registers, action tracking and clear acceptance checks.", "zh": "风险登记、行动项跟踪和明确的验收检查。" } },
-    { "name": { "en": "Business and data analytics", "zh": "商业与数据分析" }, "text": { "en": "Small test sets that show whether a tool is good enough to use.", "zh": "用小型测试集判断一个工具是否值得使用。" } },
-    { "name": { "en": "Sustainability and carbon markets", "zh": "可持续发展与碳市场" }, "text": { "en": "Market notes built from primary sources, with every figure checked.", "zh": "依据一手来源撰写市场笔记，逐一核对数字。" } }
-  ],
-  "projects": [
-    { "cover": "meeting-answers.webp", "alt": { "en": "Terminal output: one question gets an approved answer, another gets a polite fallback", "zh": "终端输出：一个问题得到已批准的答案，另一个得到礼貌的回应" }, "name": { "en": "Local meeting copilot", "zh": "本地会议助手" },
-      "text": { "en": "Suggests approved answers during a live meeting and stays quiet when it has no support for one.", "zh": "在会议中给出已批准的回答建议；没有依据时保持安静。" },
-      "result": { "en": "the right answer ranked first for 39 of 45 synthetic questions in the public demo.", "zh": "公开演示的 45 道虚构问题中，39 道首选正确。" },
-      "code": "https://github.com/WXL0304/local-meeting-copilot", "case": "https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/" },
-    { "cover": "publishing-pages.webp", "alt": { "en": "A puzzle page next to its answer page", "zh": "谜题页和对应的答案页" }, "name": { "en": "AI publishing pipeline", "zh": "AI 图书出版流水线" },
-      "text": { "en": "Builds puzzle books from one data file, so pictures, checklists and answers always agree.", "zh": "用一份数据生成谜题书，保证插图、清单和答案始终一致。" },
-      "result": { "en": "three 64-page books produced in the private version, and all three interiors passed the print-rule checks.", "zh": "私有版本已制作三本 64 页图书，内页均通过印刷规则检查。" },
-      "code": "https://github.com/WXL0304/ai-publishing-pipeline", "case": "https://wxl0304.github.io/ai-skills-hub/projects/activity-book-production/" },
-    { "cover": "explainer-scenes.webp", "alt": { "en": "The same scene as a wide English page and a tall Chinese page", "zh": "同一场景的英文宽屏版和中文竖屏版" }, "name": { "en": "AI explainer studio", "zh": "AI 动画讲解工作室" },
-      "text": { "en": "Turns one storyboard into animated explainers in two languages and two screen shapes.", "zh": "用一份分镜生成两种语言、两种画幅的动画讲解。" },
-      "result": { "en": "the private version rendered the same 3-shot video in English and Chinese with no layout warnings.", "zh": "私有版本用中英文各渲染一段 3 镜头视频，均无排版警告。" },
-      "demo": "https://wxl0304.github.io/demos/explainer.html", "code": "https://github.com/WXL0304/ai-explainer-studio", "case": "https://wxl0304.github.io/ai-skills-hub/projects/animated-explainer-video/" }
-  ],
-  "hub": { "url": "https://wxl0304.github.io/ai-skills-hub/", "link": { "en": "Open the AI Skills Hub", "zh": "打开 AI Skills Hub" },
-    "text": { "en": "A searchable record of the AI skills I build and the official ones I use, with test results, scores and a roadmap.", "zh": "一份可搜索的记录，包含我开发的 AI 技能和使用的官方技能，附测试结果、评分和路线图。" } },
-  "research": [
-    { "url": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply", "name": { "en": "CORSIA: eligible units are far fewer than airlines will need", "zh": "CORSIA：合格碳单位远少于航空公司所需" },
-      "text": { "en": "A sourced note on why approved programmes do not mean enough usable units. December 2026.", "zh": "为什么项目获批不等于可用单位充足，附来源。2026 年 12 月，英文。" } },
-    { "url": "https://github.com/WXL0304/applied-ai-research/tree/main/experiments/minutes-checker", "name": { "en": "Can a simple script catch errors in AI meeting minutes?", "zh": "简单脚本能发现 AI 会议纪要中的错误吗？" },
-      "text": { "en": "A planted-error test. It found 5 of 7 kinds of error and missed reversed decisions.", "zh": "植入错误测试：识别出 7 类中的 5 类，未能发现被颠倒的决定。英文。" } }
-  ],
-  "experience": [
-    { "name": { "en": "Assistant to the Chair, Treasure Carbon Group", "zh": "Treasure Carbon Group，董事长助理" }, "text": { "en": "October 2026 to present", "zh": "2026 年 10 月至今" } },
-    { "name": { "en": "Financial Data Analyst (internship), SOLAI Limited", "zh": "SOLAI Limited，金融数据分析师（实习）" }, "text": { "en": "June 2025 to November 2026", "zh": "2025 年 6 月至 2026 年 11 月" } },
-    { "name": { "en": "Real Estate Analyst, Pondmoon Capital", "zh": "Pondmoon Capital，房地产分析师" }, "text": { "en": "May 2023 to July 2023", "zh": "2023 年 5 月至 7 月" } }
-  ],
-  "education": [
-    { "name": { "en": "University of California, Berkeley", "zh": "加州大学伯克利分校" }, "text": { "en": "Bachelor's degree, Economics. September 2022 to July 2024", "zh": "经济学学士，2022 年 9 月至 2024 年 7 月" } }
-  ],
-  "certifications": [
-    { "name": { "en": "Certified Scrum Product Owner (CSPO)", "zh": "Certified Scrum Product Owner (CSPO)" }, "text": { "en": "Scrum Alliance, November 2026", "zh": "Scrum Alliance，2026 年 11 月" } },
-    { "name": { "en": "Sustainable Finance for Climate and Energy", "zh": "Sustainable Finance for Climate and Energy" }, "text": { "en": "UNDP, October 2026", "zh": "UNDP，2026 年 10 月" } },
-    { "name": { "en": "IFRS S1 Sustainability Disclosure Standards", "zh": "IFRS S1 Sustainability Disclosure Standards" }, "text": { "en": "IFRS Foundation, October 2026", "zh": "IFRS Foundation，2026 年 10 月" } },
-    { "name": { "en": "Designing MRV Systems", "zh": "Designing MRV Systems" }, "text": { "en": "World Bank Group, October 2026", "zh": "World Bank Group，2026 年 10 月" } },
-    { "name": { "en": "Net Zero", "zh": "Net Zero" }, "text": { "en": "UNU-EHS, October 2026", "zh": "UNU-EHS，2026 年 10 月" } }
-  ],
-  "contact": [ { "name": "GitHub", "url": "https://github.com/WXL0304" }, { "name": "LinkedIn", "url": "https://www.linkedin.com/in/xuanliangwang/" } ],
-  "footer": { "en": "Built as plain HTML. No tracking and no cookies.", "zh": "纯 HTML 网站，不跟踪访客，不使用 Cookie。" }
+ "title": {
+  "en": "XLWave Labs: AI workflows, built and tested",
+  "zh": "XLWave Labs：AI 工作流的开发与测试"
+ },
+ "headline": {
+  "en": "Turning Ideas Into Intelligent Systems.",
+  "zh": "Turning Ideas Into Intelligent Systems."
+ },
+ "tagline": {
+  "en": "XLWave Labs is a one-person AI lab. I build AI workflows with Claude and Python for meetings, publishing, video and carbon market research, then test whether they are reliable.",
+  "zh": "XLWave Labs 是一个人运营的 AI 实验室。我用 Claude 和 Python 搭建 AI 工作流，用于会议、出版、视频和碳市场研究，并测试它们是否可靠。"
+ },
+ "about": [
+  {
+   "en": "I am Isaac Wang, and I run XLWave Labs. Most of the workflows run on a local computer, so private material stays there.",
+   "zh": "我是 Isaac Wang，XLWave Labs 由我运营。大多数工作流在本地电脑上运行，私密资料不必离开电脑。"
+  },
+  {
+   "en": "Every project here states what was tested and what failed.",
+   "zh": "这里的每个项目都会写明测试了什么、哪里没有通过。"
+  }
+ ],
+ "focus": [
+  {
+   "name": {
+    "en": "AI automation and agentic workflows",
+    "zh": "AI 自动化与智能体工作流"
+   },
+   "text": {
+    "en": "Scripts, models and human approval combined in one process.",
+    "zh": "把脚本、模型和人工审批整合到同一流程。"
+   }
+  },
+  {
+   "name": {
+    "en": "Project and product management",
+    "zh": "项目与产品管理"
+   },
+   "text": {
+    "en": "Risk registers, action tracking and clear acceptance checks.",
+    "zh": "风险登记、行动项跟踪和明确的验收检查。"
+   }
+  },
+  {
+   "name": {
+    "en": "Business and data analytics",
+    "zh": "商业与数据分析"
+   },
+   "text": {
+    "en": "Small test sets that show whether a tool is good enough to use.",
+    "zh": "用小型测试集判断一个工具是否值得使用。"
+   }
+  },
+  {
+   "name": {
+    "en": "Sustainability and carbon markets",
+    "zh": "可持续发展与碳市场"
+   },
+   "text": {
+    "en": "Market notes built from primary sources, with every figure checked.",
+    "zh": "依据一手来源撰写市场笔记，逐一核对数字。"
+   }
+  }
+ ],
+ "projects": [
+  {
+   "cover": "meeting-answers.webp",
+   "alt": {
+    "en": "Terminal output: one question gets an approved answer, another gets a polite fallback",
+    "zh": "终端输出：一个问题得到已批准的答案，另一个得到礼貌的回应"
+   },
+   "name": {
+    "en": "Local meeting copilot",
+    "zh": "本地会议助手"
+   },
+   "text": {
+    "en": "Suggests approved answers during a live meeting and stays quiet when it has no support for one.",
+    "zh": "在会议中给出已批准的回答建议；没有依据时保持安静。"
+   },
+   "result": {
+    "en": "the right answer ranked first for 39 of 45 synthetic questions in the public demo.",
+    "zh": "公开演示的 45 道虚构问题中，39 道首选正确。"
+   },
+   "code": "https://github.com/WXL0304/local-meeting-copilot",
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/"
+  },
+  {
+   "cover": "publishing-pages.webp",
+   "alt": {
+    "en": "A puzzle page next to its answer page",
+    "zh": "谜题页和对应的答案页"
+   },
+   "name": {
+    "en": "AI publishing pipeline",
+    "zh": "AI 图书出版流水线"
+   },
+   "text": {
+    "en": "Builds puzzle books from one data file, so pictures, checklists and answers always agree.",
+    "zh": "用一份数据生成谜题书，保证插图、清单和答案始终一致。"
+   },
+   "result": {
+    "en": "the 64-page interior of Little Bear's Sweet Surprise passed the print-rule checks, with 12 images flagged under 300 DPI.",
+    "zh": "Little Bear's Sweet Surprise 的 64 页内页通过印刷规则检查，另提示 12 张图片低于 300 DPI。"
+   },
+   "code": "https://github.com/WXL0304/ai-publishing-pipeline",
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/activity-book-production/"
+  },
+  {
+   "cover": "explainer-scenes.webp",
+   "alt": {
+    "en": "The same scene as a wide English page and a tall Chinese page",
+    "zh": "同一场景的英文宽屏版和中文竖屏版"
+   },
+   "name": {
+    "en": "AI explainer studio",
+    "zh": "AI 动画讲解工作室"
+   },
+   "text": {
+    "en": "Turns one storyboard into animated explainers in two languages and two screen shapes.",
+    "zh": "用一份分镜生成两种语言、两种画幅的动画讲解。"
+   },
+   "result": {
+    "en": "the private version rendered the same 3-shot video in English and Chinese with no layout warnings.",
+    "zh": "私有版本用中英文各渲染一段 3 镜头视频，均无排版警告。"
+   },
+   "demo": "https://wxl0304.github.io/demos/explainer.html",
+   "code": "https://github.com/WXL0304/ai-explainer-studio",
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/animated-explainer-video/"
+  },
+  {
+   "cover": "host-sample.webp",
+   "alt": {
+    "en": "A 3D owl at a news desk beside an animated chart",
+    "zh": "3D 猫头鹰坐在新闻台前，旁边是动画图表"
+   },
+   "name": {
+    "en": "3D host explainer video",
+    "zh": "3D 主持人科普视频"
+   },
+   "text": {
+    "en": "A 3D owl presents a topic from a news desk, with animated charts beside it.",
+    "zh": "3D 猫头鹰在新闻台前讲解主题，旁边配有动画图表。"
+   },
+   "result": {
+    "en": "a 13-second sample rendered in about 40 minutes on one desktop computer.",
+    "zh": "13 秒样片在一台台式电脑上渲染约 40 分钟。"
+   },
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-host-explainer-video/"
+  },
+  {
+   "cover": "character-card.webp",
+   "alt": {
+    "en": "The 3D owl character with fur, glasses and a bow tie",
+    "zh": "有毛发、眼镜和领结的 3D 猫头鹰角色"
+   },
+   "name": {
+    "en": "3D character creation",
+    "zh": "3D 角色创立"
+   },
+   "text": {
+    "en": "Turns AI concept pictures into a 3D owl with fur, expressions and movements.",
+    "zh": "把 AI 概念图做成有毛发、表情和动作的 3D 猫头鹰。"
+   },
+   "result": {
+    "en": "from first sketch to first speaking test in one day.",
+    "zh": "从第一张草图到第一次说话测试，用时一天。"
+   },
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-character-creation/"
+  },
+  {
+   "cover": "hub-site.webp",
+   "alt": {
+    "en": "The skills library page with search and filters",
+    "zh": "技能库页面，带搜索和筛选"
+   },
+   "name": {
+    "en": "Skills hub maintenance",
+    "zh": "技能库维护"
+   },
+   "text": {
+    "en": "Keeps the AI Skills Hub current: scan, test, review for privacy, approve, then publish.",
+    "zh": "维护 AI Skills Hub：扫描、测试、隐私审核、批准，然后发布。"
+   },
+   "result": {
+    "en": "every public record is approved word by word before it is published.",
+    "zh": "每条公开记录发布前都按准确文字批准。"
+   },
+   "code": "https://github.com/WXL0304/ai-skills-hub",
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/skills-hub-maintenance/"
+  }
+ ],
+ "hub": {
+  "url": "https://wxl0304.github.io/ai-skills-hub/",
+  "link": {
+   "en": "Open the AI Skills Hub",
+   "zh": "打开 AI Skills Hub"
+  },
+  "text": {
+   "en": "A searchable record of the AI skills I build and the official ones I use, with test results, scores and a roadmap.",
+   "zh": "一份可搜索的记录，包含我开发的 AI 技能和使用的官方技能，附测试结果、评分和路线图。"
+  }
+ },
+ "research": [
+  {
+   "url": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply",
+   "name": {
+    "en": "CORSIA: eligible units are far fewer than airlines will need",
+    "zh": "CORSIA：合格碳单位远少于航空公司所需"
+   },
+   "text": {
+    "en": "A sourced note on why approved programmes do not mean enough usable units. December 2026.",
+    "zh": "为什么项目获批不等于可用单位充足，附来源。2026 年 12 月，英文。"
+   }
+  },
+  {
+   "url": "https://github.com/WXL0304/applied-ai-research/tree/main/experiments/minutes-checker",
+   "name": {
+    "en": "Can a simple script catch errors in AI meeting minutes?",
+    "zh": "简单脚本能发现 AI 会议纪要中的错误吗？"
+   },
+   "text": {
+    "en": "A planted-error test. It found 5 of 7 kinds of error and missed reversed decisions.",
+    "zh": "植入错误测试：识别出 7 类中的 5 类，未能发现被颠倒的决定。英文。"
+   }
+  }
+ ],
+ "experience": [
+  {
+   "name": {
+    "en": "Assistant to the Chair, Treasure Carbon Group",
+    "zh": "Treasure Carbon Group，董事长助理"
+   },
+   "text": {
+    "en": "October 2026 to present",
+    "zh": "2026 年 10 月至今"
+   }
+  },
+  {
+   "name": {
+    "en": "Financial Data Analyst (internship), SOLAI Limited",
+    "zh": "SOLAI Limited，金融数据分析师（实习）"
+   },
+   "text": {
+    "en": "June 2025 to November 2026",
+    "zh": "2025 年 6 月至 2026 年 11 月"
+   }
+  },
+  {
+   "name": {
+    "en": "Real Estate Analyst, Pondmoon Capital",
+    "zh": "Pondmoon Capital，房地产分析师"
+   },
+   "text": {
+    "en": "May 2023 to July 2023",
+    "zh": "2023 年 5 月至 7 月"
+   }
+  }
+ ],
+ "education": [
+  {
+   "name": {
+    "en": "University of California, Berkeley",
+    "zh": "加州大学伯克利分校"
+   },
+   "text": {
+    "en": "Bachelor's degree, Economics. September 2022 to July 2024",
+    "zh": "经济学学士，2022 年 9 月至 2024 年 7 月"
+   }
+  }
+ ],
+ "certifications": [
+  {
+   "name": {
+    "en": "Certified Scrum Product Owner (CSPO)",
+    "zh": "Certified Scrum Product Owner (CSPO)"
+   },
+   "text": {
+    "en": "Scrum Alliance, November 2026",
+    "zh": "Scrum Alliance，2026 年 11 月"
+   }
+  },
+  {
+   "name": {
+    "en": "Sustainable Finance for Climate and Energy",
+    "zh": "Sustainable Finance for Climate and Energy"
+   },
+   "text": {
+    "en": "UNDP, October 2026",
+    "zh": "UNDP，2026 年 10 月"
+   }
+  },
+  {
+   "name": {
+    "en": "IFRS S1 Sustainability Disclosure Standards",
+    "zh": "IFRS S1 Sustainability Disclosure Standards"
+   },
+   "text": {
+    "en": "IFRS Foundation, October 2026",
+    "zh": "IFRS Foundation，2026 年 10 月"
+   }
+  },
+  {
+   "name": {
+    "en": "Designing MRV Systems",
+    "zh": "Designing MRV Systems"
+   },
+   "text": {
+    "en": "World Bank Group, October 2026",
+    "zh": "World Bank Group，2026 年 10 月"
+   }
+  },
+  {
+   "name": {
+    "en": "Net Zero",
+    "zh": "Net Zero"
+   },
+   "text": {
+    "en": "UNU-EHS, October 2026",
+    "zh": "UNU-EHS，2026 年 10 月"
+   }
+  }
+ ],
+ "contact": [
+  {
+   "name": "GitHub",
+   "url": "https://github.com/WXL0304"
+  },
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/in/xuanliangwang/"
+  }
+ ],
+ "footer": {
+  "en": "Built as plain HTML. No tracking and no cookies.",
+  "zh": "纯 HTML 网站，不跟踪访客，不使用 Cookie。"
+ },
+ "about_links": [
+  {
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/in/xuanliangwang/"
+  }
+ ]
 }

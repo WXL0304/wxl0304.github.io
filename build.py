@@ -26,7 +26,7 @@ def page(c, lang, version):
     here = SITE + ("/" if lang == "en" else "/zh/")
     v = lambda o: e(o[lang])
     a = lambda url, text: f'<a href="{e(url)}">{e(text)}</a>'
-    sections = [("about", t["about"], "".join(f"<p>{v(p)}</p>" for p in c["about"])),
+    sections = [("about", t["about"], "".join(f"<p>{v(p)}</p>" for p in c["about"]) + ("<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in c.get("about_links", [])) + "</p>" if c.get("about_links") else "")),
                 ("focus", t["focus"], '<ul class="focus">' + "".join(f"<li><h3>{v(f['name'])}</h3><p>{v(f['text'])}</p></li>" for f in c["focus"]) + "</ul>"),
                 ("projects", t["projects"], '<div class="projects">' + "".join(
                     f'<article><img src="{up}assets/media/{p["cover"]}?v={version}" alt="{v(p["alt"])}" width="1200" height="750" loading="lazy"><div><h3>{v(p["name"])}</h3><p>{v(p["text"])}</p>'
@@ -41,6 +41,8 @@ def page(c, lang, version):
     sections.append(("contact", t["contact"], "<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in c["contact"]) + "</p>"))
     nav = "".join(f'<a href="#{i}">{e(t["nav"].get(i, name))}</a>' for i, name, _ in sections if i != "focus")
     body = "".join(f'<section id="{i}"><h2>{e(name)}</h2>{html}</section>' for i, name, html in sections)
+    data = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "XLWave Labs", "url": SITE + "/", "logo": SITE + "/assets/icon.svg",
+                       "description": c["tagline"][lang], "sameAs": ["https://github.com/WXL0304"]}, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'zh-CN'}">
 <head>
@@ -54,12 +56,12 @@ def page(c, lang, version):
 <link rel="alternate" hreflang="zh" href="https://wxl0304.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://wxl0304.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Isaac AI Lab">
+<meta property="og:site_name" content="XLWave Labs">
 <meta property="og:title" content="{v(c['title'])}">
 <meta property="og:description" content="{v(c['tagline'])}">
 <meta property="og:url" content="{here}">
 <meta property="og:image" content="{SITE}/assets/og.png">
-<meta property="og:image:alt" content="Isaac AI Lab. Turning Ideas Into Intelligent Systems.">
+<meta property="og:image:alt" content="XLWave Labs. Turning Ideas Into Intelligent Systems.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,12 +69,13 @@ def page(c, lang, version):
 <link rel="preload" href="{up}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/tokens.css?v={version}">
 <link rel="stylesheet" href="{up}assets/site.css?v={version}">
+<script type="application/ld+json">{data}</script>
 </head>
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
-<header><div class="wrap"><a class="brand" href="#top"><img src="{up}assets/icon.svg?v={version}" alt="" width="28" height="28">Isaac AI Lab</a><nav>{nav}</nav><a class="lang" href="{'zh/' if lang == 'en' else '../'}" hreflang="{'zh' if lang == 'en' else 'en'}">{t['other']}</a></div></header>
+<header><div class="wrap"><a class="brand" href="#top"><img src="{up}assets/icon.svg?v={version}" alt="" width="28" height="28">XLWave Labs</a><nav>{nav}</nav><a class="lang" href="{'zh/' if lang == 'en' else '../'}" hreflang="{'zh' if lang == 'en' else 'en'}">{t['other']}</a></div></header>
 <main id="main">
-<section id="top" class="hero"><div class="wrap"><h1 lang="en">{v(c['headline'])}</h1><p>{v(c['tagline'])}</p><p class="actions"><a class="button" href="#projects">{t['projects']}</a><a class="button ghost" href="{e(c['hub']['url'])}">{t['hub']}</a></p></div></section>
+<section id="top" class="hero"><div class="wrap"><p class="who">XLWave Labs</p><h1 lang="en">{v(c['headline'])}</h1><p>{v(c['tagline'])}</p><p class="actions"><a class="button" href="#projects">{t['projects']}</a><a class="button ghost" href="{e(c['hub']['url'])}">{t['hub']}</a></p></div></section>
 <div class="wrap">
 {body}
 </div>
