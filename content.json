@@ -65,10 +65,10 @@
  ],
  "projects": [
   {
-   "cover": "meeting-answers.webp",
+   "cover": "meeting-chat.webp",
    "alt": {
-    "en": "Terminal output: one question gets an approved answer, another gets a polite fallback",
-    "zh": "终端输出：一个问题得到已批准的答案，另一个得到礼貌的回应"
+    "en": "A chat: an approved answer about the price, a polite delay for an unknown question, and silence after a thank-you",
+    "zh": "对话示意：价格问题得到已批准的回答，未知问题得到礼貌延后，道谢后保持安静"
    },
    "name": {
     "en": "Local meeting copilot",
@@ -83,13 +83,14 @@
     "zh": "公开演示的 45 道虚构问题中，39 道首选正确。"
    },
    "code": "https://github.com/WXL0304/local-meeting-copilot",
-   "case": "https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/"
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/",
+   "demo": "#try"
   },
   {
-   "cover": "publishing-pages.webp",
+   "cover": "publishing-book.webp",
    "alt": {
-    "en": "A puzzle page next to its answer page",
-    "zh": "谜题页和对应的答案页"
+    "en": "The cover of Little Bear's Sweet Surprise next to a puzzle page from inside the book",
+    "zh": "Little Bear's Sweet Surprise 的封面和书中一页谜题"
    },
    "name": {
     "en": "AI publishing pipeline",
@@ -171,10 +172,10 @@
    "lab": true
   },
   {
-   "cover": "hub-site.webp",
+   "cover": "hub-search.webp",
    "alt": {
-    "en": "The skills library page with search and filters",
-    "zh": "技能库页面，带搜索和筛选"
+    "en": "The AI Skills Hub front page: pixel lettering and a search box with example tasks",
+    "zh": "AI Skills Hub 首页：像素字标题和带示例任务的搜索框"
    },
    "name": {
     "en": "Skills hub maintenance",
@@ -373,7 +374,105 @@
     "checked": "2026-12-15",
     "source": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply"
    }
+  ],
+  "figures": [
+   {
+    "value": "About 44 million",
+    "label": "units labelled as eligible for 2024 to 2026, by early September 2026",
+    "source": "E4",
+    "by": "ICAO"
+   },
+   {
+    "value": "170 to 236 million",
+    "label": "units airlines are expected to need for the same phase",
+    "source": "E3",
+    "by": "IATA estimate"
+   }
+  ],
+  "figures_note": "Reported on different dates by different organizations, so the gap is indicative.",
+  "figures_zh": [
+   {
+    "value": "约 4,400 万",
+    "label": "截至 2026 年 9 月初，标注为 2024 至 2026 年合格的单位"
+   },
+   {
+    "value": "1.7 亿至 2.36 亿",
+    "label": "同一阶段航空公司预计需要的单位"
+   }
+  ],
+  "figures_note_zh": "两组数字由不同机构在不同日期发布，差距只能作参考。"
+ },
+ "email": "",
+ "try": {
+  "title": {
+   "en": "Try it: ask the meeting copilot",
+   "zh": "试一试：向会议助手提问"
+  },
+  "label": {
+   "en": "Choose a question",
+   "zh": "选择一个问题"
+  },
+  "caption": {
+   "en": "Recorded answers from the public version with a local 7B model. All data is invented.",
+   "zh": "公开版本配合本地 7B 模型的真实回答记录，数据都是虚构的。"
+  },
+  "more": {
+   "en": "How it works",
+   "zh": "工作原理"
+  },
+  "url": "https://wxl0304.github.io/ai-skills-hub/projects/local-meeting-copilot/",
+  "items": [
+   {
+    "q": {
+     "en": "How much is the pilot?",
+     "zh": "试用多少钱？"
+    },
+    "kind": "answer",
+    "a": {
+     "en": "It answers: “The pilot costs 450 dollars a month with no setup fee.” The fact comes from an approved card.",
+     "zh": "它回答：“The pilot costs 450 dollars a month with no setup fee.”（试用每月 450 美元，没有安装费。）内容来自已批准的卡片。"
+    }
+   },
+   {
+    "q": {
+     "en": "Do you have an office in Germany?",
+     "zh": "你们在德国有办公室吗？"
+    },
+    "kind": "fallback",
+    "a": {
+     "en": "No card covers this, so it suggests: “I want to give you the right answer, so let me check and come back to you today.”",
+     "zh": "没有对应的卡片，所以它建议说：“I want to give you the right answer, so let me check and come back to you today.”（我想给您准确的答案，请让我确认后今天回复您。）"
+    }
+   },
+   {
+    "q": {
+     "en": "Thanks, that sounds good.",
+     "zh": "谢谢，听起来不错。"
+    },
+    "kind": "silent",
+    "a": {
+     "en": "It stays silent, because this is not a question.",
+     "zh": "它保持安静，因为这不是提问。"
+    }
+   },
+   {
+    "q": {
+     "en": "Is the pilot free?",
+     "zh": "试用免费吗？"
+    },
+    "kind": "flaw",
+    "a": {
+     "en": "It answers: “No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” The fact is right, but the wording is clumsy.",
+     "zh": "它回答：“No, the pilot does not cost free; it costs 450 dollars a month with no setup fee.” 事实正确，但英文说法不太通顺。"
+    }
+   }
   ]
  },
- "email": ""
+ "stats": {
+  "projects": 6,
+  "original": 6,
+  "verified": 4,
+  "official": 32,
+  "from": "2026-12-17"
+ }
 }

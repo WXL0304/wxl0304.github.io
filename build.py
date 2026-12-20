@@ -2,6 +2,7 @@
 
   python build.py            write the pages
   python build.py --check    fail if the pages do not match content.json
+  python build.py --hub ../ai-skills-hub/data    first copy the skill and project counts from the AI Skills Hub
 """
 import csv
 import hashlib
@@ -16,18 +17,28 @@ HERE = Path(__file__).resolve().parent
 SITE = "https://wxl0304.github.io"
 LABELS = {
     "en": dict(skip="Skip to content", about="About", focus="Focus areas", projects="Featured projects", lab="Lab experiments", hub="AI Skills Hub", research="Research and insights",
-               experience="Professional experience", education="Education", certifications="Certifications", contact="Contact", other="中文", code="Code", demo="Demo", case="Case study", result="Tested",
+               background="Background", experience="Professional experience", education="Education", certifications="Certifications", contact="Contact", other="中文",
+               code="Code", demo="Try the demo", case="Case study", result="Tested", try_it="Try it", try_demo="Try a demo",
                menu="Menu", main_nav="Main", carbon="Carbon notes", email="Email",
                lab_text="Early experiments. The tests so far record time and effort, not yet quality.",
-               nav=dict(projects="Projects", research="Research", experience="Background", contact="Contact")),
+               kinds=dict(answer="Approved answer", fallback="Polite delay", silent="Stays silent", flaw="Right fact, clumsy wording"),
+               stats=("{projects} projects", "{original} original skills, {verified} verified by a real run", "{total} skills, searchable in the Hub"),
+               search="Search {total} skills, for example “check a paperback PDF before print”",
+               read_note="Read the note", all_notes="All carbon notes", source="Source",
+               nav=dict(projects="Projects", carbon="Carbon notes", hub="AI Skills Hub", about="About", contact="Contact")),
     "zh": dict(skip="跳到正文", about="关于我", focus="专注方向", projects="精选项目", lab="实验项目", hub="AI Skills Hub", research="研究与洞察",
-               experience="工作经历", education="学历", certifications="证书", contact="联系方式", other="English", code="代码", demo="演示", case="案例", result="测试结果",
+               background="背景", experience="工作经历", education="学历", certifications="证书", contact="联系方式", other="English",
+               code="代码", demo="试玩演示", case="案例", result="测试结果", try_it="可试玩", try_demo="试玩演示",
                menu="菜单", main_nav="主导航", carbon="碳市场笔记（英文）", email="邮箱",
                lab_text="早期实验：目前的测试记录的是耗时和投入，还不是质量。",
-               nav=dict(projects="项目", research="研究", experience="经历", contact="联系")),
+               kinds=dict(answer="已批准的回答", fallback="礼貌延后", silent="保持安静", flaw="事实对，措辞笨拙"),
+               stats=("{projects} 个项目", "{original} 个原创技能，其中 {verified} 个经实际运行验证", "{total} 个技能，可在 Hub 搜索"),
+               search="搜索 {total} 个技能，例如“付印前检查平装书 PDF”",
+               read_note="阅读笔记（英文）", all_notes="全部碳市场笔记", source="来源",
+               nav=dict(projects="项目", carbon="碳市场", hub="AI Skills Hub", about="关于", contact="联系")),
 }
-# Sections that get a link in the menu. Education and certificates sit under Background.
-IN_NAV = ("about", "projects", "hub", "research", "experience", "contact")
+# The menu, in page order
+IN_NAV = ("projects", "carbon", "hub", "about", "contact")
 
 
 def head(title, desc, url, up, version, extra=""):
@@ -62,11 +73,31 @@ def header(t, brand_href, up, links, lang_link):
             f'<details class="menu"><summary>{t["menu"]}</summary><nav aria-label="{t["main_nav"]}">{items}</nav></details>{lang_link}</div></header>')
 
 
-def project(p, t, v, a, up, version):
+def project(p, t, v, up, version):
+    """A project card. Cards with a demo say so on the picture, and the demo is the strongest link."""
     name = v(p["name"])
-    links = " ".join(f'<a href="{e(p[k])}">{t[k]}<span class="sr">: {name}</span></a>' for k in ("demo", "code", "case") if p.get(k))
-    return (f'<article><img src="{up}assets/media/{p["cover"]}?v={version}" alt="{v(p["alt"])}" width="1200" height="750" loading="lazy"><div><h3>{name}</h3><p>{v(p["text"])}</p>'
-            f'<p class="result"><strong>{t["result"]}:</strong> {v(p["result"])}</p><p class="links">{links}</p></div></article>')
+    target = e(p.get("demo") or p["case"])
+    badge = f'<span class="badge"><span aria-hidden="true">▶</span> {t["try_it"]}</span>' if p.get("demo") else ""
+    links = (f'<a class="button small" href="{e(p["demo"])}">{t["demo"]}<span class="sr">: {name}</span></a>' if p.get("demo") else "")
+    links += f'<a href="{e(p["case"])}">{t["case"]}<span class="sr">: {name}</span></a>' if p.get("case") else ""
+    links += f'<a class="code" href="{e(p["code"])}">{t["code"]}<span class="sr">: {name}</span></a>' if p.get("code") else ""
+    return (f'<article><a class="shot" href="{target}" tabindex="-1" aria-hidden="true"><img src="{up}assets/media/{p["cover"]}?v={version}" alt="" width="1200" height="750" loading="lazy">{badge}</a>'
+            f'<div><h3>{name}</h3><p>{v(p["text"])}</p><p class="result"><strong>{t["result"]}:</strong> {v(p["result"])}</p><p class="links">{links}</p></div></article>')
+
+
+def try_card(c, t, lang):
+    """The meeting copilot's recorded answers. Radio buttons and CSS switch them, because this site runs no scripts."""
+    k = c["try"]
+    picks = "".join(f'<input type="radio" name="q" id="q{i}"{" checked" if i == 1 else ""}><label for="q{i}">{e(x["q"][lang])}</label>'
+                    for i, x in enumerate(k["items"], 1))
+    answers = "".join(f'<p class="ans a{i} k-{x["kind"]}"><span class="kind">{t["kinds"][x["kind"]]}</span>{e(x["a"][lang])}</p>' for i, x in enumerate(k["items"], 1))
+    return (f'<section class="try" id="try" aria-labelledby="try-h"><h2 id="try-h">{e(k["title"][lang])}</h2>'
+            f'<fieldset><legend>{e(k["label"][lang])}</legend><div class="picks">{picks}</div></fieldset>'
+            f'<div class="answers">{answers}</div><p class="cap">{e(k["caption"][lang])} <a href="{e(k["url"])}">{e(k["more"][lang])}</a></p></section>')
+
+
+def sec(ident, title, html, cls="sec"):
+    return f'<section id="{ident}" class="{cls}"><div class="wrap"><h2>{e(title)}</h2>{html}</div></section>'
 
 
 def page(c, lang, version):
@@ -74,33 +105,55 @@ def page(c, lang, version):
     here = SITE + ("/" if lang == "en" else "/zh/")
     v = lambda o: e(o[lang])
     a = lambda url, text: f'<a href="{e(url)}">{e(text)}</a>'
+    hub, k, s = c["hub"]["url"], c["carbon"], c["stats"]
+    total = s["original"] + s["official"]
     contact = [{"name": t["email"] + ": " + c["email"], "url": "mailto:" + c["email"]}] if c.get("email") else []
     contact += c["contact"]
     featured = [p for p in c["projects"] if not p.get("lab")]
     lab = [p for p in c["projects"] if p.get("lab")]
-    summary = c["carbon"]["lede"].split(". ")[0] + "." if lang == "en" else "依据一手来源撰写的碳市场短笔记，含新笔记和订阅信息。"
-    carbon = f'<li><h3><a href="{SITE}/carbon/">{e(t["carbon"])}</a></h3><p>{e(summary)}</p></li>'
-    sections = [("about", t["about"], "".join(f"<p>{v(p)}</p>" for p in c["about"]) + ("<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in c.get("about_links", [])) + "</p>" if c.get("about_links") else "")),
-                ("focus", t["focus"], '<ul class="focus">' + "".join(f"<li><h3>{v(f['name'])}</h3><p>{v(f['text'])}</p></li>" for f in c["focus"]) + "</ul>"),
-                ("projects", t["projects"], '<div class="projects">' + "".join(project(p, t, v, a, up, version) for p in featured) + "</div>")]
+    note = k["notes"][0]
+    note_url = f'{SITE}/carbon/{note["slug"]}/'
+
+    # Hero: what this is, the evidence in numbers, and something to try straight away
+    one, two, three = (x.format(total=total, **s) for x in t["stats"])
+    badges = f'<ul class="badges"><li>{e(one)}</li><li>{e(two)}</li><li><a href="{e(hub)}skills/">{e(three)} →</a></li></ul>'
+    status = f"<p>{v(c['status'])}</p>" if c["status"][lang] else ""
+    subtitle = f'<p class="sub">{e(c["headline_zh"])}</p>' if lang == "zh" else ""
+    hero = (f'<section id="top" class="hero"><div class="wrap"><div class="intro-col"><img class="mark" src="{up}assets/wordmark.svg?v={version}" alt="XLWave Labs" width="528" height="64">'
+            f'<h1 lang="en">{v(c["headline"])}</h1>{subtitle}<p>{v(c["tagline"])}</p>{status}{badges}'
+            f'<p class="actions"><a class="button" href="#try">{t["try_demo"]}</a><a class="button ghost" href="#projects">{t["projects"]}</a><a class="button ghost" href="#contact">{t["contact"]}</a></p></div>'
+            f'{try_card(c, t, lang)}</div></section>')
+
+    # Carbon: the two figures that carry the note, each with its source
+    figs = k["figures"] if lang == "en" else [{**f, **z} for f, z in zip(k["figures"], k["figures_zh"])]
+    fig_html = "".join(f'<div><strong>{e(f["value"])}</strong><span>{e(f["label"])}</span><a href="{note_url}#{f["source"]}">{t["source"]}: {e(f["by"])} [{f["source"]}]</a></div>' for f in figs)
+    carbon = (f'<section id="carbon" class="band"><div class="wrap"><p class="kicker">{e(t["carbon"])}</p><h2><a href="{note_url}">{e(note["title"])}</a></h2>'
+              f'<div class="figs">{fig_html}</div><p class="fine">{e(k["figures_note"] if lang == "en" else k["figures_note_zh"])}</p>'
+              f'<p class="actions"><a class="button" href="{note_url}">{t["read_note"]}</a><a class="button ghost" href="{SITE}/carbon/">{t["all_notes"]}</a></p></div></section>')
+
+    search = f'<a class="searchbox" href="{e(hub)}skills/"><span aria-hidden="true">⌕</span><span>{e(t["search"].format(total=total))}</span><span aria-hidden="true">→</span></a>'
+    focus = f'<h3>{t["focus"]}</h3><ul class="focus">' + "".join(f"<li><strong>{v(f['name'])}</strong><p>{v(f['text'])}</p></li>" for f in c["focus"]) + "</ul>"
+    about = "".join(f"<p>{v(p)}</p>" for p in c["about"]) + ("<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in c.get("about_links", [])) + "</p>" if c.get("about_links") else "")
+    background = "".join(f'<h3>{t[key]}</h3><ul class="list">' + "".join(f"<li><strong>{v(x['name'])}</strong><p>{v(x['text'])}</p></li>" for x in c[key]) + "</ul>"
+                         for key in ("experience", "education", "certifications") if c[key])
+    parts = [hero,
+             sec("projects", t["projects"], '<div class="projects">' + "".join(project(p, t, v, up, version) for p in featured) + "</div>")]
     if lab:
-        sections.append(("lab", t["lab"], f'<p class="intro">{t["lab_text"]}</p><div class="projects">' + "".join(project(p, t, v, a, up, version) for p in lab) + "</div>"))
-    sections += [("hub", t["hub"], f"<p>{v(c['hub']['text'])}</p><p>{a(c['hub']['url'], c['hub']['link'][lang])}</p>"),
-                 ("research", t["research"], '<ul class="list">' + "".join(f"<li><h3>{a(r['url'], r['name'][lang])}</h3><p>{v(r['text'])}</p></li>" for r in c["research"]) + carbon + "</ul>")]
-    # These appear only when the owner has confirmed entries in content.json.
-    for key in ("experience", "education", "certifications"):
-        if c[key]:
-            sections.append((key, t[key], '<ul class="list">' + "".join(f"<li><h3>{v(x['name'])}</h3><p>{v(x['text'])}</p></li>" for x in c[key]) + "</ul>"))
-    sections.append(("contact", t["contact"], "<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in contact) + "</p>"))
-    links = [("#" + i, t["nav"].get(i, name)) for i, name, _ in sections if i in IN_NAV]
-    body = "".join(f'<section id="{i}"><h2>{e(name)}</h2>{html}</section>' for i, name, html in sections)
+        parts.append(sec("lab", t["lab"], f'<p class="intro">{t["lab_text"]}</p><div class="projects">' + "".join(project(p, t, v, up, version) for p in lab) + "</div>"))
+    parts += [carbon,
+              sec("research", t["research"], '<ul class="list">' + "".join(f"<li><h3>{a(r['url'], r['name'][lang])}</h3><p>{v(r['text'])}</p></li>" for r in c["research"]) + "</ul>"),
+              sec("hub", t["hub"], f"{search}<p>{v(c['hub']['text'])}</p><p>{a(hub, c['hub']['link'][lang])}</p>"),
+              sec("about", t["about"], about + focus)]
+    if background:
+        parts.append(sec("background", t["background"], background, "sec quiet"))
+    parts.append(sec("contact", t["contact"], "<p class=\"links\">" + " ".join(a(x["url"], x["name"]) for x in contact) + "</p>"))
+    links = [("#" + i, t["nav"][i]) for i in IN_NAV]
     data = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "XLWave Labs", "url": SITE + "/", "logo": SITE + "/assets/icon.svg",
                        "description": c["tagline"][lang], "sameAs": ["https://github.com/WXL0304"]}, ensure_ascii=False).replace("<", "\\u003c")
     alternates = (f'<link rel="alternate" hreflang="en" href="{SITE}/">\n<link rel="alternate" hreflang="zh" href="{SITE}/zh/">\n'
                   f'<link rel="alternate" hreflang="x-default" href="{SITE}/">\n')
-    status = f"<p>{v(c['status'])}</p>" if c["status"][lang] else ""
-    subtitle = f'<p class="sub">{e(c["headline_zh"])}</p>' if lang == "zh" else ""
     lang_link = f'<a class="lang" href="{"zh/" if lang == "en" else "../"}" hreflang="{"zh" if lang == "en" else "en"}">{t["other"]}</a>'
+    body = "\n".join(parts)
     return f"""<!DOCTYPE html>
 <html lang="{'en' if lang == 'en' else 'zh-CN'}">
 <head>
@@ -111,15 +164,24 @@ def page(c, lang, version):
 <a class="skip" href="#main">{t['skip']}</a>
 {header(t, "#top", up, links, lang_link)}
 <main id="main">
-<section id="top" class="hero"><div class="wrap"><p class="who">XLWave Labs</p><h1 lang="en">{v(c['headline'])}</h1>{subtitle}<p>{v(c['tagline'])}</p>{status}<p class="actions"><a class="button" href="#projects">{t['projects']}</a><a class="button ghost" href="{e(c['hub']['url'])}">{t['hub']}</a><a class="button ghost" href="#contact">{t['contact']}</a></p></div></section>
-<div class="wrap">
 {body}
-</div>
 </main>
 <footer><div class="wrap"><p>{v(c['footer'])}</p></div></footer>
 </body>
 </html>
 """
+
+
+def refresh_stats(c, folder):
+    """Copy the counts from the AI Skills Hub's published data, so both sites show the same numbers."""
+    def load(name):
+        return json.loads((Path(folder) / name).read_text(encoding="utf-8"))
+    skills = [x for x in load("skills.public.json")["assets"] if x["asset_type"] == "Skill"]
+    own = [x for x in skills if x["source"] == "Custom"]
+    c["stats"] = {"projects": len(load("workflows.public.json")["assets"]), "original": len(own),
+                  "verified": sum(x["test_status"] == "Verified" for x in own), "official": len(skills) - len(own),
+                  "from": load("skills.public.json")["updated"]}
+    (HERE / "content.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 # Carbon notes: English only, written in Markdown in content/carbon/<slug>/README.md with a sources table beside it.
@@ -191,7 +253,7 @@ def newsletter(k):
     n = k["newsletter"]
     if n.get("url"):
         return f'<section class="box" id="newsletter"><h2>{e(n["name"] or "Newsletter")}</h2><p>New notes by email.</p><p><a class="button" href="{e(n["url"])}">Subscribe</a></p></section>'
-    return f'<section class="box" id="newsletter"><h2>Newsletter</h2><p>{e(n["pending"])}</p></section>'
+    return ""   # no newsletter yet, so nothing is promised
 
 
 def carbon_index(c, version):
@@ -232,6 +294,8 @@ def sitemap(c):
 
 def main():
     c = json.loads((HERE / "content.json").read_text(encoding="utf-8"))
+    if "--hub" in sys.argv:
+        refresh_stats(c, sys.argv[sys.argv.index("--hub") + 1])
     version = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(f for f in (HERE / "assets").rglob("*") if f.is_file()))).hexdigest()[:8]
     pages = [(HERE / "index.html", page(c, "en", version)), (HERE / "zh" / "index.html", page(c, "zh", version)),
              (HERE / "carbon" / "index.html", carbon_index(c, version)), (HERE / "sitemap.xml", sitemap(c))]
