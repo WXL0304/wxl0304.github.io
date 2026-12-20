@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why a heat pump saves energy</title>
+<title>Why a heat pump saves energy | XLWave Labs demo</title>
+<meta name="description" content="A short animated explainer made with AI explainer studio by XLWave Labs.">
+<link rel="canonical" href="https://wxl0304.github.io/demos/explainer.html">
 <style>
 body { margin: 0; background: #10161f; color: #e8edf4; font: 1.1rem/1.5 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
 main { max-width: min(100%, calc(76vh * 1280 / 720)); margin: 0 auto; }
@@ -18,15 +20,19 @@ button { font: inherit; color: inherit; background: #253041; border: 1px solid #
   .playing .grow { animation: grow .8s both ease-out; } .playing .show { animation: show .5s both ease-out; }
   @keyframes grow { from { transform: scaleY(0); } } @keyframes show { from { opacity: 0; transform: translateY(14px); } }
 }
+.bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .75rem 1rem; font-size: .95rem; }
+.bar a { color: #8dbdf5; }
+.bar strong { font-weight: 650; }
 </style>
 </head>
 <body>
+<header class="bar"><strong>XLWave Labs · demo</strong><a href="/">Back to XLWave Labs</a></header>
 <main class="playing"><svg viewBox="0 0 1280 720" data-end="4.8" role="img" aria-label="Heat can be moved" hidden><text class="title" x="640" y="122" font-size="64">Heat can be moved</text><circle class="box" cx="640" cy="374" r="144"/><circle class="show" style="animation-delay:0.00s" cx="784" cy="374" r="18"/><circle class="show" style="animation-delay:0.15s" cx="742" cy="476" r="18"/><circle class="show" style="animation-delay:0.30s" cx="640" cy="518" r="18"/><circle class="show" style="animation-delay:0.45s" cx="538" cy="476" r="18"/><circle class="show" style="animation-delay:0.60s" cx="496" cy="374" r="18"/><circle class="show" style="animation-delay:0.75s" cx="538" cy="273" r="18"/><circle class="show" style="animation-delay:0.90s" cx="640" cy="230" r="18"/><circle class="show" style="animation-delay:1.05s" cx="742" cy="273" r="18"/></svg><p hidden>A heater makes heat. A heat pump moves heat that is already there.</p><svg viewBox="0 0 1280 720" data-end="12.07" role="img" aria-label="How the cycle works" hidden><text class="title" x="640" y="122" font-size="64">How the cycle works</text><g class="show" style="animation-delay:0.0s"><rect class="box" x="72" y="324" width="363" height="100" rx="12"/><text x="253" y="384" font-size="30">Absorb</text></g><g class="show" style="animation-delay:0.4s"><rect class="box" x="459" y="324" width="363" height="100" rx="12"/><text x="640" y="384" font-size="30">Compress</text></g><g class="show" style="animation-delay:0.8s"><rect class="box" x="845" y="324" width="363" height="100" rx="12"/><text x="1027" y="384" font-size="30">Release</text></g></svg><p hidden>A cold fluid picks up heat outside, is compressed until it is hot, and then releases that heat indoors.</p><svg viewBox="0 0 1280 720" data-end="19.07" role="img" aria-label="1 in, 3 out" hidden><text class="title" x="640" y="122" font-size="64">1 in, 3 out</text><rect class="grow" style="animation-delay:0.00s;transform-origin:0 518px" x="176" y="437" width="348" height="82" rx="6"/><text x="350" y="421" font-size="34">1</text><text x="350" y="558" font-size="28">Heater</text><rect class="grow" style="animation-delay:0.25s;transform-origin:0 518px" x="756" y="274" width="348" height="245" rx="6"/><text x="930" y="258" font-size="34">3</text><text x="930" y="558" font-size="28">Heat pump</text></svg><p hidden>In this example, one unit of electricity delivers three units of heat. A plain heater delivers one.</p>
 <div><button id="play" type="button">Pause</button><button id="restart" type="button">Restart</button></div></main>
 <script>
 const scenes = [...document.querySelectorAll("svg")], lines = [...document.querySelectorAll("p")], button = document.getElementById("play");
 const labels = ["Play", "Pause"];
-let time = 0, last = null, playing = true;
+let time = 0, last = null, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function draw() {
   let now = scenes.findIndex((s) => time < Number(s.dataset.end));
   if (now < 0) { now = scenes.length - 1; playing = false; }
@@ -42,5 +48,6 @@ button.onclick = () => { if (!playing && time >= Number(scenes.at(-1).dataset.en
 document.getElementById("restart").onclick = () => { time = 0; playing = true; };
 draw(); requestAnimationFrame(tick);
 </script>
+<footer class="bar"><span>Made with AI explainer studio.</span><a href="https://wxl0304.github.io/ai-skills-hub/projects/animated-explainer-video/">How it was made</a></footer>
 </body>
 </html>

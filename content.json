@@ -1,7 +1,7 @@
 {
  "title": {
-  "en": "XLWave Labs: AI workflows, built and tested",
-  "zh": "XLWave Labs：AI 工作流的开发与测试"
+  "en": "XLWave Labs: Turning Ideas Into Intelligent Systems",
+  "zh": "XLWave Labs：把想法做成智能系统"
  },
  "headline": {
   "en": "Turning Ideas Into Intelligent Systems.",
@@ -58,8 +58,8 @@
     "zh": "可持续发展与碳市场"
    },
    "text": {
-    "en": "Market notes built from primary sources, with every figure checked.",
-    "zh": "依据一手来源撰写市场笔记，逐一核对数字。"
+    "en": "Market notes that list a source for every figure and say where sources disagree.",
+    "zh": "市场笔记为每个数字列出来源，并写明来源之间的分歧。"
    }
   }
  ],
@@ -146,7 +146,8 @@
     "en": "a 13-second sample rendered in about 40 minutes on one desktop computer.",
     "zh": "13 秒样片在一台台式电脑上渲染约 40 分钟。"
    },
-   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-host-explainer-video/"
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-host-explainer-video/",
+   "lab": true
   },
   {
    "cover": "character-card.webp",
@@ -166,7 +167,8 @@
     "en": "from first sketch to first speaking test in one day.",
     "zh": "从第一张草图到第一次说话测试，用时一天。"
    },
-   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-character-creation/"
+   "case": "https://wxl0304.github.io/ai-skills-hub/projects/3d-character-creation/",
+   "lab": true
   },
   {
    "cover": "hub-site.webp",
@@ -203,14 +205,14 @@
  },
  "research": [
   {
-   "url": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply",
+   "url": "https://wxl0304.github.io/carbon/corsia-unit-supply/",
    "name": {
     "en": "CORSIA: eligible units are far fewer than airlines will need",
     "zh": "CORSIA：合格碳单位远少于航空公司所需"
    },
    "text": {
-    "en": "A sourced note on why approved programmes do not mean enough usable units. December 2026.",
-    "zh": "为什么项目获批不等于可用单位充足，附来源。2026 年 12 月，英文。"
+    "en": "A sourced note on why approved programmes do not mean enough usable units. Published 15 December 2026.",
+    "zh": "为什么项目获批不等于可用单位充足，附来源。2026 年 12 月 15 日发布，英文。"
    }
   },
   {
@@ -340,5 +342,38 @@
    "name": "LinkedIn",
    "url": "https://www.linkedin.com/in/xuanliangwang/"
   }
- ]
+ ],
+ "headline_zh": "把想法做成智能系统",
+ "status": {
+  "en": "",
+  "zh": ""
+ },
+ "carbon": {
+  "name": "Carbon market notes",
+  "lede": "Short notes on carbon markets, built from primary sources. Each note lists its sources, the date they were checked and where they disagree. The first notes cover CORSIA, the offsetting scheme for international flights.",
+  "newsletter": {
+   "name": "",
+   "url": "",
+   "pending": "An email newsletter is being prepared. Until it opens, new notes are published on this page first."
+  },
+  "author": "Written by the founder of XLWave Labs, who works as Assistant to the Chair at Treasure Carbon Group (since October 2026). Views are personal and not those of the employer.",
+  "courses": [
+   "Sustainable Finance for Climate and Energy, UNDP",
+   "IFRS S1 Sustainability Disclosure Standards, IFRS Foundation",
+   "Designing MRV Systems, World Bank Group",
+   "Net Zero, UNU-EHS"
+  ],
+  "disclaimer": "For information only. Not financial or investment advice. Figures come from the sources listed with each note and were correct on the date they were checked.",
+  "notes": [
+   {
+    "slug": "corsia-unit-supply",
+    "title": "CORSIA first phase: eligible units are far fewer than airlines will need",
+    "summary": "Why approved programmes do not mean enough usable units, with eight sourced figures.",
+    "published": "2026-12-15",
+    "checked": "2026-12-15",
+    "source": "https://github.com/WXL0304/applied-ai-research/tree/main/notes/corsia-unit-supply"
+   }
+  ]
+ },
+ "email": ""
 }
