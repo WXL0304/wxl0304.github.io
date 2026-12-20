@@ -1,0 +1,54 @@
+name: Deploy
+# Builds wxl0304.github.io from the public ai-skills-hub repository, at the exact commit named in HUB_VERSION.
+# Publishing from ai-skills-hub (hub.py publish --confirm) updates HUB_VERSION, which starts this workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: hub
+        run: echo "sha=$(tr -d '[:space:]' < HUB_VERSION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: WXL0304/ai-skills-hub
+          ref: ${{ steps.hub.outputs.sha }}
+          path: hub
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - working-directory: hub
+        run: |
+          python scripts/validate_inventory.py
+          python scripts/security_check.py
+          python -m unittest discover tests
+          python scripts/generate_dashboard.py
+          python scripts/site_check.py
+          node tests/browser/quality.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: hub/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

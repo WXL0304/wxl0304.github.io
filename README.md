@@ -1,5 +1,7 @@
 # wxl0304.github.io
 
-Source of [my website](https://wxl0304.github.io/). Text is in `content.json`. Run `python build.py` after a change; it writes the English and Chinese pages. `demos/explainer.html` comes from [ai-explainer-studio](https://github.com/WXL0304/ai-explainer-studio).
+Serves [XLWave Labs](https://wxl0304.github.io/), the website and AI Skills Hub in one site.
 
-Colours, fonts and spacing follow the [XLWave Labs design system](https://github.com/WXL0304/ai-skills-hub/blob/main/docs/design-system.md). The fonts in `assets/fonts/` use the SIL Open Font License.
+The pages are not written here. They are built from [ai-skills-hub](https://github.com/WXL0304/ai-skills-hub) at the commit named in `HUB_VERSION`, by `.github/workflows/deploy.yml`. To change the site, change ai-skills-hub and run `python scripts/hub.py publish --confirm` there; it updates `HUB_VERSION`, and this repository rebuilds the site.
+
+The earlier personal site (December 2026 and before) is in this repository's history.
