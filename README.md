@@ -6,4 +6,4 @@ The pages are not written here. They are built from [ai-skills-hub](https://gith
 
 The earlier personal site (December 2026 and before) is in this repository's history.
 
-Redesigned English showcase home published 2026-12-22 from ai-skills-hub `6e145dd`; previous version archived on `archive/pre-redesign-2026-12-22` in both repositories.
+Redesigned English showcase home published 2026-12-22 from ai-skills-hub `4a00594`; previous version archived on `archive/pre-redesign-2026-12-22` in both repositories.
